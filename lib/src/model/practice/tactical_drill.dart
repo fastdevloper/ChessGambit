@@ -343,7 +343,7 @@ const List<TacticalDrill> kBuiltInTacticalDrills = [
     title: 'Supported Queen Mate (Black)',
     motif: TacticalMotif.mateInOne,
     difficulty: DrillDifficulty.easy,
-    fen: '6k1/8/8/8/8/5k2/2q5/7K b - - 0 1',
+    fen: '8/8/8/8/8/5k2/2q5/7K b - - 0 1',
     solutionUci: 'c2g2',
     hint: 'Slide the queen to g2 supported by your king on f3 for checkmate.',
   ),

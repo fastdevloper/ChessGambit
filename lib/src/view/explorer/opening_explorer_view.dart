@@ -77,9 +77,7 @@ class _OpeningExplorerState()
       return _buildListView(children: [ExplorerMessage(context.l10n.youNeedAnAccountToDoThat)]);
     }
     if (db == OpeningDatabase.player && prefs.playerDb.username == null) {
-      return _buildListView(
-        children: [const ExplorerMessage('Select a player in the settings.')],
-      );
+      return _buildListView(children: [const ExplorerMessage('Select a player in the settings.')]);
     }
 
     final request = (fen: widget.position.fen, variant: variant);
