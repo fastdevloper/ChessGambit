@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/model/practice/tactical_drill.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
+import 'package:lichess_mobile/src/widgets/ad_banner.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -533,6 +534,7 @@ class _TacticalDrillScreenState() extends ConsumerState<TacticalDrillScreen> {
     };
 
     return PlatformScaffold(
+      extendBody: false,
       appBar: PlatformAppBar(
         title: const Text('Tactical Drills'),
         actions: [
@@ -557,6 +559,7 @@ class _TacticalDrillScreenState() extends ConsumerState<TacticalDrillScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {

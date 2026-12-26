@@ -23,6 +23,9 @@
         <meta-data
             android:name="firebase_analytics_collection_enabled"
             android:value="false" />
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-5874766696576185~8780852882" />
 
         <activity
             android:name=".MainActivity"

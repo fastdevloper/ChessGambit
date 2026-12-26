@@ -9,6 +9,9 @@
 # ONNX Runtime (from flutter_onnxruntime)
 -keep class ai.onnxruntime.** { *; }
 
+# Required for google_mobile_ads with AGP 9 / R8 full mode (googleads-mobile-flutter#1532)
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }
+
 ##---------------Begin: proguard configuration for Gson  ----------
 # Gson uses generic type information stored in a class file when working with fields. Proguard
 # removes such information by default, so configure it to keep all of it.
