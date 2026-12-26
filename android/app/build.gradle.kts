@@ -9,7 +9,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val appId = "io.github.fastdevloper.gambitforge"
+val appId = "io.github.fastdevloper.chessgambit"
 val googleServicesFile = file("google-services.json")
 val hasMatchingGoogleServices =
     googleServicesFile.exists() && googleServicesFile.readText().contains("\"$appId\"")
