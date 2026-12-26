@@ -5,6 +5,8 @@ void main() {
   test('uses Google test App Open and Interstitial IDs outside release builds', () {
     expect(AdService.appOpenAdUnitId, AdService.testAppOpenAdUnitId);
     expect(AdService.interstitialAdUnitId, AdService.testInterstitialAdUnitId);
+    expect(AdService.releaseAppOpenAdUnitId, 'ca-app-pub-5874766696576185/1900583919');
+    expect(AdService.releaseInterstitialAdUnitId, 'ca-app-pub-5874766696576185/5201534672');
   });
 
   test('showNewGameAdThen invokes callback immediately once in tests', () {

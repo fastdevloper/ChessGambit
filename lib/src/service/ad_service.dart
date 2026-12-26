@@ -23,8 +23,14 @@ class AdService() {
   static const testAppOpenAdUnitId = 'ca-app-pub-3940256099942544/9257395921';
   static const testInterstitialAdUnitId = 'ca-app-pub-3940256099942544/1033173712';
 
-  static const releaseAppOpenAdUnitId = String.fromEnvironment('ADMOB_APP_OPEN_UNIT_ID');
-  static const releaseInterstitialAdUnitId = String.fromEnvironment('ADMOB_INTERSTITIAL_UNIT_ID');
+  static const releaseAppOpenAdUnitId = String.fromEnvironment(
+    'ADMOB_APP_OPEN_UNIT_ID',
+    defaultValue: 'ca-app-pub-5874766696576185/1900583919',
+  );
+  static const releaseInterstitialAdUnitId = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_UNIT_ID',
+    defaultValue: 'ca-app-pub-5874766696576185/5201534672',
+  );
 
   static const _appOpenMaxCacheAge = Duration(hours: 4);
   static const _appOpenMinBackground = Duration(seconds: 30);
