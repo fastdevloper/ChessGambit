@@ -142,7 +142,7 @@ class const _Body() extends ConsumerWidget {
 
 Future<void> _doRefreshDataForRef(WidgetRef ref) async {
   try {
-    await ref.refresh(featuredChannelsProvider.future);
+    await Future.wait([ref.refresh(featuredChannelsProvider.future)]);
   } catch (_) {
     // Refreshing while the server is unavailable is expected to fail. Each
     // provider surfaces its own error, and the failed responses are what keep
