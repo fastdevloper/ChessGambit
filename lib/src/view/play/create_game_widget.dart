@@ -5,6 +5,7 @@ import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/service/ad_service.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -252,9 +253,16 @@ class const CreateGameWidget({
                     return;
                   }
 
-                  (navigator ?? Navigator.of(context)).pushHidingTabBar(
-                    GameScreen.buildRoute(source: LobbySource(GameSeek.custom(playPrefs, account))),
-                  );
+                  final targetNavigator = navigator ?? Navigator.of(context);
+                  ref.read(adServiceProvider).showNewGameAdThen(() {
+                    if (targetNavigator.mounted) {
+                      targetNavigator.pushHidingTabBar(
+                        GameScreen.buildRoute(
+                          source: LobbySource(GameSeek.custom(playPrefs, account)),
+                        ),
+                      );
+                    }
+                  });
                 }
               : null,
           child: Text(context.l10n.createAGame),

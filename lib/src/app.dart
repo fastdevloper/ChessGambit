@@ -19,6 +19,7 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/service/account_service.dart';
+import 'package:lichess_mobile/src/service/ad_service.dart';
 import 'package:lichess_mobile/src/service/announce_service.dart';
 import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/service/app_log_service.dart';
@@ -106,6 +107,7 @@ class _AppState() extends ConsumerState<Application> {
     ref.read(sharedPgnServiceProvider).start();
     ref.read(broadcastServiceProvider).start();
     ref.read(recapServiceProvider).start();
+    ref.read(adServiceProvider).start();
 
     if (Platform.isIOS) {
       HomeWidget.setAppGroupId(_kIosAppGroupId);

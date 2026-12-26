@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/service/ad_service.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -75,7 +76,11 @@ class const PlayMenu({
               onTap: () {
                 // Pops the play bottom sheet
                 Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                navigator.pushHidingTabBar(OfflineComputerGameScreen.buildRoute());
+                ref.read(adServiceProvider).showNewGameAdThen(() {
+                  if (navigator.mounted) {
+                    navigator.pushHidingTabBar(OfflineComputerGameScreen.buildRoute());
+                  }
+                });
               },
               leading: const Icon(Icons.memory),
               title: Text(context.l10n.playAgainstComputer),
@@ -84,7 +89,11 @@ class const PlayMenu({
               onTap: () {
                 // Pops the play bottom sheet
                 Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                navigator.pushHidingTabBar(OverTheBoardScreen.buildRoute());
+                ref.read(adServiceProvider).showNewGameAdThen(() {
+                  if (navigator.mounted) {
+                    navigator.pushHidingTabBar(OverTheBoardScreen.buildRoute());
+                  }
+                });
               },
               leading: const Icon(Icons.table_restaurant_outlined),
               title: Text(context.l10n.mobileOverTheBoard),

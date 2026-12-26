@@ -8,6 +8,7 @@ import 'package:lichess_mobile/src/model/common/speed.dart';
 import 'package:lichess_mobile/src/model/common/time_increment.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/service/ad_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -110,11 +111,16 @@ class const _SectionChoices({
                 speed: choice.speed,
                 onTap: connectionStatus == LichessConnectionStatus.online
                     ? () {
-                        Navigator.of(context).pushHidingTabBar(
-                          GameScreen.buildRoute(
-                            source: LobbySource(GameSeek.fastPairing(choice, authUser)),
-                          ),
-                        );
+                        final navigator = Navigator.of(context);
+                        ref.read(adServiceProvider).showNewGameAdThen(() {
+                          if (navigator.mounted) {
+                            navigator.pushHidingTabBar(
+                              GameScreen.buildRoute(
+                                source: LobbySource(GameSeek.fastPairing(choice, authUser)),
+                              ),
+                            );
+                          }
+                        });
                       }
                     : null,
               ),
